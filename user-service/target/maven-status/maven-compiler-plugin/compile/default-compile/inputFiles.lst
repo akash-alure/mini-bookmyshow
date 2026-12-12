@@ -1,8 +1,0 @@
-/Users/akashalure/Desktop/mini-bookmyshow/user-service/src/main/java/com/bookmyshow/user/UserServiceApplication.java
-/Users/akashalure/Desktop/mini-bookmyshow/user-service/src/main/java/com/bookmyshow/user/config/SecurityConfig.java
-/Users/akashalure/Desktop/mini-bookmyshow/user-service/src/main/java/com/bookmyshow/user/controller/UserController.java
-/Users/akashalure/Desktop/mini-bookmyshow/user-service/src/main/java/com/bookmyshow/user/dto/CreateUserRequest.java
-/Users/akashalure/Desktop/mini-bookmyshow/user-service/src/main/java/com/bookmyshow/user/dto/UserResponse.java
-/Users/akashalure/Desktop/mini-bookmyshow/user-service/src/main/java/com/bookmyshow/user/entity/User.java
-/Users/akashalure/Desktop/mini-bookmyshow/user-service/src/main/java/com/bookmyshow/user/repository/UserRepository.java
-/Users/akashalure/Desktop/mini-bookmyshow/user-service/src/main/java/com/bookmyshow/user/service/UserService.java
