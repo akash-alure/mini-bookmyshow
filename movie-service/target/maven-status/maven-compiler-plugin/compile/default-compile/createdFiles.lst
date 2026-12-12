@@ -1,0 +1,8 @@
+com/bookmyshow/movie/dto/CreateMovieRequest.class
+com/bookmyshow/movie/dto/MovieResponse.class
+com/bookmyshow/movie/controller/MovieController.class
+com/bookmyshow/movie/repository/MovieRepository.class
+com/bookmyshow/movie/entity/Movie.class
+com/bookmyshow/movie/MovieServiceApplication.class
+com/bookmyshow/movie/service/MovieService.class
+com/bookmyshow/movie/config/SecurityConfig.class

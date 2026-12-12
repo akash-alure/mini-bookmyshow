@@ -1,0 +1,8 @@
+/Users/akashalure/Desktop/mini-bookmyshow/movie-service/src/main/java/com/bookmyshow/movie/MovieServiceApplication.java
+/Users/akashalure/Desktop/mini-bookmyshow/movie-service/src/main/java/com/bookmyshow/movie/config/SecurityConfig.java
+/Users/akashalure/Desktop/mini-bookmyshow/movie-service/src/main/java/com/bookmyshow/movie/controller/MovieController.java
+/Users/akashalure/Desktop/mini-bookmyshow/movie-service/src/main/java/com/bookmyshow/movie/dto/CreateMovieRequest.java
+/Users/akashalure/Desktop/mini-bookmyshow/movie-service/src/main/java/com/bookmyshow/movie/dto/MovieResponse.java
+/Users/akashalure/Desktop/mini-bookmyshow/movie-service/src/main/java/com/bookmyshow/movie/entity/Movie.java
+/Users/akashalure/Desktop/mini-bookmyshow/movie-service/src/main/java/com/bookmyshow/movie/repository/MovieRepository.java
+/Users/akashalure/Desktop/mini-bookmyshow/movie-service/src/main/java/com/bookmyshow/movie/service/MovieService.java
