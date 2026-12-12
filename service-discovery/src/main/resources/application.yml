@@ -1,0 +1,25 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: service-discovery
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+#Let's understand two important properties:
+
+#register-with-eureka: false
+#Eureka Server should not register itself as a normal client in its own registry.
+
+#fetch-registry: false
+#Eureka Server doesn't need to fetch the registry from another Eureka Server in our standalone local development setup.

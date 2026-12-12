@@ -983,4 +983,3 @@ The main focus is not simply integrating technologies like Redis, Kafka and Spri
 
 This project should serve as both a practical backend engineering portfolio project and a comprehensive preparation project for SDE-2 Java backend interviews.# mini-bookmyshow
 # mini-bookmyshow
-# mini-bookmyshow
