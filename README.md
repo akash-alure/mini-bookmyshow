@@ -982,3 +982,4 @@ Build a production-inspired movie ticket booking platform using Java and Spring 
 The main focus is not simply integrating technologies like Redis, Kafka and Spring Security. The focus is understanding **why we need them, which real-world problems they solve, and how to implement them correctly in a distributed system.**
 
 This project should serve as both a practical backend engineering portfolio project and a comprehensive preparation project for SDE-2 Java backend interviews.# mini-bookmyshow
+# mini-bookmyshow
