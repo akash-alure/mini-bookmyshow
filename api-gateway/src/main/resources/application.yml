@@ -20,6 +20,21 @@ spring:
               uri: lb://MOVIE-SERVICE
               predicates:
                 - Path=/api/movies/**
+
+            - id: theatre-service
+              uri: lb://THEATRE-SERVICE
+              predicates:
+                - Path=/api/theatres/**
+
+            - id: theatre-seat-service
+              uri: lb://THEATRE-SERVICE
+              predicates:
+                - Path=/api/screens/**
+
+            - id: theatre-show-service
+              uri: lb://THEATRE-SERVICE
+              predicates:
+                - Path=/api/screens/*/shows/**
   security:
     oauth2:
       resourceserver:
@@ -33,6 +48,9 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
 
 management:
+  endpoint:
+    gateway:
+      access: read-only
   endpoints:
     web:
       exposure:
