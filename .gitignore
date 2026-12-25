@@ -1,0 +1,23 @@
+# Maven build output
+target/
+**/target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Mac
+.DS_Store
+
+# Logs
+*.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
