@@ -79,4 +79,20 @@ public class ShowController {
 
         showService.deactivateShow(screenId, showId);
     }
+
+    /*
+    Why this approach?
+    - Booking Service knows only showId.
+    - Theatre Service returns screenId.
+    - Booking Service can then validate selected seats against that screen.
+    - No cross-service database access is needed.
+        Also, your existing getShowById(Long showId) already filters out inactive shows.
+     */
+    @GetMapping("/details/{showId}")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    public ShowResponse getShowDetails(
+            @PathVariable Long showId) {
+
+        return showService.getShowById(showId);
+    }
 }

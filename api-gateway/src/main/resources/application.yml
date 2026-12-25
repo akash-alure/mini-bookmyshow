@@ -35,6 +35,21 @@ spring:
               uri: lb://THEATRE-SERVICE
               predicates:
                 - Path=/api/screens/*/shows/**
+
+            - id: show-lookup-service
+              uri: lb://THEATRE-SERVICE
+              predicates:
+                - Path=/api/shows/**
+
+            - id: booking-service
+              uri: lb://BOOKING-SERVICE
+              predicates:
+                - Path=/api/bookings/**
+
+            - id: payment-service
+              uri: lb://PAYMENT-SERVICE
+              predicates:
+                - Path=/api/payments/**
   security:
     oauth2:
       resourceserver:

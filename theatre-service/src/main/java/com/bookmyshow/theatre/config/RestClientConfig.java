@@ -27,6 +27,11 @@ public class RestClientConfig {
     }
 }
 /*
+Understand the annotations
+- @Configuration: Marks this class as a Spring configuration class.
+- @Bean: Registers the RestClient builder in the Spring container.
+- @LoadBalanced: Enables Eureka-based service discovery and load balancing for requests using service names.
+
 Timeout Value	         Meaning
 Connection	3 seconds	Maximum time to establish connection
 Read	    5 seconds	Maximum time to wait for response

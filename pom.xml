@@ -24,6 +24,9 @@
         <module>user-service</module>
         <module>movie-service</module>
         <module>theatre-service</module>
+        <module>booking-service</module>
+        <module>payment-service</module>
+        <module>common-events</module>
     </modules>
 
     <properties>

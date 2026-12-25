@@ -3,7 +3,7 @@
 **Document Type:** Software Design Document (SDD) & Technical Project Documentation  
 **Project:** Mini BookMyShow  
 **Architecture:** Microservices + Event-Driven Architecture  
-**Backend:** Java 17, Spring Boot 3.5, Spring Cloud  
+**Backend:** Java 17, Spring Boot 4.2.0, Spring Cloud  
 **Database:** MySQL  
 **Messaging:** Apache Kafka  
 **Cache:** Redis  
@@ -983,3 +983,7 @@ The main focus is not simply integrating technologies like Redis, Kafka and Spri
 
 This project should serve as both a practical backend engineering portfolio project and a comprehensive preparation project for SDE-2 Java backend interviews.# mini-bookmyshow
 # mini-bookmyshow
+keycloak creds:
+- admin/admin123
+- bms-user/user123@
+- bms-admin/admin123@
