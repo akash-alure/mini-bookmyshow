@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -51,5 +52,10 @@ public interface ShowSeatReservationRepository
     List<ShowSeatReservation> findByBookingIdAndStatus(
             Long bookingId,
             ShowSeatReservation.ReservationStatus status
+    );
+
+    List<ShowSeatReservation> findByBookingIdAndStatusIn(
+            Long bookingId,
+            Collection<ShowSeatReservation.ReservationStatus> statuses
     );
 }

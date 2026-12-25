@@ -274,13 +274,14 @@ public class BookingService {
             throw new EntityNotFoundException("Booking not found: " + bookingId);
         }
 
-        // 3. Only pending bookings can be cancelled through this flow
-        if (booking.getStatus() != Booking.Status.PENDING) {
+        // 3. Allow cancellation only for PENDING or CONFIRMED bookings
+        if (booking.getStatus() != Booking.Status.PENDING
+                && booking.getStatus() != Booking.Status.CONFIRMED) {
             throw new IllegalArgumentException(
                     "Cannot cancel booking with status: " + booking.getStatus());
         }
 
-        // 4. Release held seats
+        // 4. Release held/booked seats
         seatReservationService.releaseSeats(bookingId);
 
         // 5. Update booking status

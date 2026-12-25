@@ -3,6 +3,7 @@ package com.bookmyshow.payment.producer;
 import com.bookmyshow.events.PaymentSuccessEvent;
 import com.bookmyshow.events.PaymentFailedEvent;
 import com.bookmyshow.payment.entity.Payment;
+import com.bookmyshow.events.RefundCompletedEvent;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -35,6 +36,19 @@ public class PaymentEventFactory {
                 payment.getAmount(),
                 payment.getPaymentMethod().name(),
                 payment.getFailureReason(),
+                Instant.now()
+        );
+    }
+
+    public RefundCompletedEvent refundCompleted(Payment payment) {
+        return new RefundCompletedEvent(
+                UUID.randomUUID().toString(),
+                payment.getId(),
+                payment.getPaymentReference(),
+                payment.getBookingId(),
+                payment.getUserId(),
+                payment.getAmount(),
+                payment.getRefundTransactionId(),
                 Instant.now()
         );
     }

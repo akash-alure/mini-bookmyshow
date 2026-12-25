@@ -91,13 +91,17 @@ public class SeatReservationService {
     }
 
 
+
     @Transactional
     public void releaseSeats(Long bookingId) {
 
         List<ShowSeatReservation> reservations =
-                reservationRepository.findByBookingIdAndStatus(
+                reservationRepository.findByBookingIdAndStatusIn(
                         bookingId,
-                        ShowSeatReservation.ReservationStatus.HELD
+                        List.of(
+                                ShowSeatReservation.ReservationStatus.HELD,
+                                ShowSeatReservation.ReservationStatus.BOOKED
+                        )
                 );
 
         reservations.forEach(reservation ->

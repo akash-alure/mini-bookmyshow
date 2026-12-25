@@ -35,6 +35,10 @@ spring:
       properties:
         spring.json.add.type.headers: false
 
+  outbox:
+    publisher:
+      fixed-delay: 5000
+
 eureka:
   client:
     service-url:

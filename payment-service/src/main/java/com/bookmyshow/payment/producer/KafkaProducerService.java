@@ -2,7 +2,10 @@ package com.bookmyshow.payment.producer;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Service;
+
+import java.util.concurrent.CompletableFuture;
 
 @Service
 @RequiredArgsConstructor
@@ -18,23 +21,11 @@ public class KafkaProducerService {
 
     private final KafkaTemplate<String, Object> kafkaTemplate;
 
-    public void publishEvent(String topic, String key, Object event) {
+    public CompletableFuture<SendResult<String, Object>> publishEvent(
+            String topic,
+            String key,
+            Object event) {
 
-        kafkaTemplate.send(topic, key, event)
-                .whenComplete((result, exception) -> {
-                    if (exception != null) {
-                        System.err.println(
-                                "Kafka event publishing failed: "
-                                        + exception.getMessage()
-                        );
-                    } else {
-                        System.out.println(
-                                "Kafka event published successfully. Topic: "
-                                        + result.getRecordMetadata().topic()
-                                        + ", Partition: "
-                                        + result.getRecordMetadata().partition()
-                        );
-                    }
-                });
+        return kafkaTemplate.send(topic, key, event);
     }
 }

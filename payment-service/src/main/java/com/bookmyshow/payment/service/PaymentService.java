@@ -9,6 +9,8 @@ import com.bookmyshow.payment.client.dto.GatewayPaymentResult;
 import com.bookmyshow.payment.dto.InitiatePaymentRequest;
 import com.bookmyshow.payment.dto.PaymentResponse;
 import com.bookmyshow.payment.entity.Payment;
+import com.bookmyshow.payment.producer.KafkaProducerService;
+import com.bookmyshow.payment.producer.PaymentEventFactory;
 import com.bookmyshow.payment.repository.PaymentRepository;
 import com.bookmyshow.payment.util.PaymentReferenceGenerator;
 import jakarta.persistence.EntityNotFoundException;
@@ -17,6 +19,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
@@ -46,6 +50,9 @@ public class PaymentService {
     private final MockPaymentGateway mockPaymentGateway;
     private final MockRefundGateway mockRefundGateway;
     private final PaymentIdempotencyService paymentIdempotencyService;
+    private final KafkaProducerService kafkaProducerService;
+    private final PaymentEventFactory paymentEventFactory;
+    private final OutboxService outboxService;
 
     @Transactional
     public PaymentResponse initiatePayment(
@@ -258,6 +265,34 @@ public class PaymentService {
         }
 
         Payment updatedPayment = paymentRepository.save(payment);
+        if (result.successful()) {
+
+            var event = paymentEventFactory.success(updatedPayment);
+
+            outboxService.saveEvent(
+                    event.eventId(),
+                    "PAYMENT",
+                    updatedPayment.getId().toString(),
+                    "PAYMENT_SUCCESS",
+                    "payment-success",
+                    updatedPayment.getBookingId().toString(),
+                    event
+            );
+
+        } else {
+
+            var event = paymentEventFactory.failed(updatedPayment);
+
+            outboxService.saveEvent(
+                    event.eventId(),
+                    "PAYMENT",
+                    updatedPayment.getId().toString(),
+                    "PAYMENT_FAILED",
+                    "payment-failed",
+                    updatedPayment.getBookingId().toString(),
+                    event
+            );
+        }
 
         return new PaymentResponse(
                 updatedPayment.getId(),
@@ -369,6 +404,21 @@ public class PaymentService {
 
             Payment updatedPayment = paymentRepository.save(payment);
 
+            if (result.successful()) {
+
+                var event = paymentEventFactory.refundCompleted(updatedPayment);
+
+                outboxService.saveEvent(
+                        event.eventId(),
+                        "PAYMENT",
+                        updatedPayment.getId().toString(),
+                        "REFUND_COMPLETED",
+                        "refund-completed",
+                        updatedPayment.getBookingId().toString(),
+                        event
+                );
+            }
+
             return new PaymentResponse(
                     updatedPayment.getId(),
                     updatedPayment.getPaymentReference(),
@@ -383,5 +433,24 @@ public class PaymentService {
                     updatedPayment.getCreatedAt()
             );
         }
+    }
+
+    /*
+    Why afterCommit()?
+    Suppose your payment database transaction fails. We don't want to publish a Kafka
+    event for a payment that was never committed.
+    This ensures Kafka publishing starts only after the database transaction commits.
+     */
+    private void publishAfterCommit(String topic, String key, Object event) {
+
+        TransactionSynchronizationManager.registerSynchronization(
+                new TransactionSynchronization() {
+
+                    @Override
+                    public void afterCommit() {
+                        kafkaProducerService.publishEvent(topic, key, event);
+                    }
+                }
+        );
     }
 }
